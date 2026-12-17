@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тест: рівняння прямої та кола</title>
+<meta name="claude:search" content="Інтерактивний тест з геометрії на 30 питань про рівняння прямої та кола. Учень обирає відповідь, одразу бачить, чи вона правильна, з поясненням, а в кінці отримує бал і оцінку за 12-бальною шкалою. Схоже на онлайн-вікторину або тренажер на тлі зошита в клітинку.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b33);--grid:light-dark(#dfe8f5,#1a2c4d);--ink:light-dark(#13213d,#e9eef8);--soft:light-dark(#5a6680,#a3b0c8);--card:light-dark(#ffffff,#132544);--line:light-dark(#c9d5e8,#2a4068);--acc:#e2462f;--blue:light-dark(#1d4ed8,#7aa2ff);--ok:light-dark(#157a3c,#5fd68e);--okbg:light-dark(#e3f6ea,#123d27);--bad:light-dark(#b42318,#ff8a80);--badbg:light-dark(#fde8e6,#46191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:760px;margin:0 auto;padding:28px 16px 8px;display:flex;gap:16px;align-items:center}
+header svg{flex:none;width:72px;height:72px}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.05;margin:0;font-weight:800}
+header p{margin:4px 0 0;color:var(--soft);font-size:15px}
+</style>
+<header>
+<svg viewBox="0 0 72 72" aria-hidden="true"><path d="M4 60H68M12 68V4" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M6 62L66 14" stroke="#e2462f" stroke-width="3.5" stroke-linecap="round"/><circle cx="44" cy="40" r="16" stroke="#1d4ed8" stroke-width="3.5" fill="none"/></svg>
+<div><h1>Рівняння прямої та кола</h1><p>Тест на 30 питань · одна правильна відповідь у кожному</p></div>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:8px 16px 48px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--soft);font-size:15px;flex-wrap:wrap;gap:8px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,30px);margin-top:14px;box-shadow:0 6px 0 var(--line)}
+.q{font-size:clamp(19px,3.2vw,23px);font-weight:500;margin:0 0 18px;line-height:1.35}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:transparent;cursor:pointer;font-size:18px}
+.opt b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:700;font-size:15px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad b{background:var(--bad);color:#fff}
+.fb{margin-top:16px;padding:12px 14px;border-radius:10px;font-size:16px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb span{color:var(--ink)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--ink);background:transparent;font-weight:500;cursor:pointer}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.dots button{width:34px;height:34px;border-radius:8px;border:2px solid var(--line);background:var(--card);font-size:13px;cursor:pointer;padding:0}
+.dots .cur{border-color:var(--ink)}.dots .g{background:var(--okbg);border-color:var(--ok)}.dots .r{background:var(--badbg);border-color:var(--bad)}
+label{display:block;font-weight:500;margin-bottom:6px}
+input[type=text]{width:100%;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+.big{font-size:clamp(48px,12vw,84px);font-weight:800;line-height:1;margin:6px 0}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.res div{border:2px solid var(--line);border-radius:10px;padding:12px}
+.res small{color:var(--soft);display:block;font-size:14px}
+.res strong{font-size:30px}
+.mist{margin:0;padding-left:20px}.mist li{margin-bottom:10px}
+.mist em{font-style:normal;color:var(--ok)}
+</style>
+<main id="app"></main>
+
+<script>
+{
+const Q=[
+["Загальне рівняння прямої має вигляд:",["y = ax² + bx + c","ax + by + c = 0","(x − a)² + (y − b)² = R²","y = x²"],1,"Пряма задається рівнянням першого степеня ax + by + c = 0, де a і b одночасно не дорівнюють нулю."],
+["У рівнянні y = kx + b число k називають:",["вільним членом","кутовим коефіцієнтом","радіусом","абсцисою точки"],1,"k — кутовий коефіцієнт, він визначає нахил прямої."],
+["Кутовий коефіцієнт прямої k дорівнює:",["sin α","cos α","tg α","ctg α"],2,"k = tg α, де α — кут нахилу прямої до додатного напряму осі Ox."],
+["Пряма y = kx + b перетинає вісь Oy у точці:",["(b; 0)","(0; k)","(0; b)","(k; b)"],2,"На осі Oy x = 0, тому y = k·0 + b = b."],
+["Прямі y = k₁x + b₁ та y = k₂x + b₂ паралельні, якщо:",["k₁ = k₂ і b₁ = b₂","k₁ = k₂ і b₁ ≠ b₂","k₁ ≠ k₂","k₁ · k₂ = −1"],1,"Однаковий нахил, але різні точки перетину з Oy."],
+["Прямі y = k₁x + b₁ та y = k₂x + b₂ перпендикулярні, якщо:",["k₁ = k₂","k₁ + k₂ = 0","k₁ · k₂ = 1","k₁ · k₂ = −1"],3,"Умова перпендикулярності: добуток кутових коефіцієнтів дорівнює −1."],
+["Прямі y = k₁x + b₁ та y = k₂x + b₂ збігаються, якщо:",["k₁ = k₂ і b₁ = b₂","k₁ = k₂ і b₁ ≠ b₂","k₁ ≠ k₂","k₁ · k₂ = −1"],0,"Якщо однакові і k, і b, то це одна й та сама пряма."],
+["Рівняння кола з центром O(a; b) і радіусом R:",["(x + a)² + (y + b)² = R","(x − a)² + (y − b)² = R²","(x − a)² + (y − b)² = R","(x − a) + (y − b) = R²"],1,"(x − a)² + (y − b)² = R² — праворуч стоїть квадрат радіуса."],
+["Центр і радіус кола (x − 3)² + (y + 2)² = 16:",["(3; −2), R = 4","(−3; 2), R = 4","(3; −2), R = 16","(3; 2), R = 4"],0,"y + 2 = y − (−2), тож центр (3; −2); R = √16 = 4."],
+["Центр і радіус кола x² + y² = 49:",["(0; 0), R = 49","(0; 0), R = 7","(7; 7), R = 7","(1; 1), R = 7"],1,"Центр у початку координат, R = √49 = 7."],
+["Кутовий коефіцієнт прямої y = 3x − 5:",["−5","3","5","−3"],1,"k — це число перед x, тобто 3."],
+["Точка перетину прямої y = 3x − 5 з віссю ординат:",["(0; 3)","(−5; 0)","(0; −5)","(5; 0)"],2,"При x = 0 маємо y = −5."],
+["Яка пряма паралельна прямій y = −2x + 7?",["y = 2x + 7","y = −2x + 1","y = ½x + 7","y = 7x − 2"],1,"Потрібен той самий k = −2 і інше b."],
+["Кутовий коефіцієнт прямої, перпендикулярної до y = 2x − 3:",["2","−2","½","−½"],3,"2 · k = −1, отже k = −½."],
+["Чи належить точка A(2; 1) прямій y = 3x − 5?",["так, бо 3·2 − 5 = 1","ні, бо 3·2 − 5 = 11","ні, бо 2 ≠ 1","так, бо 2 > 1"],0,"Підставляємо x = 2: 3·2 − 5 = 1 = y, отже точка лежить на прямій."],
+["Взаємне розміщення прямих y = 4x − 1 і y = 4x + 3:",["збігаються","паралельні","перетинаються","перпендикулярні"],1,"k однакові (4), b різні (−1 і 3)."],
+["Взаємне розміщення прямих y = 3x + 2 і y = −⅓x + 4:",["паралельні","збігаються","перпендикулярні","не мають спільних точок"],2,"3 · (−⅓) = −1, тому прямі перпендикулярні."],
+["Взаємне розміщення прямих 2x − y + 5 = 0 і 4x − 2y + 10 = 0:",["паралельні","перпендикулярні","перетинаються в одній точці","збігаються"],3,"Обидва рівняння зводяться до y = 2x + 5."],
+["Рівняння 3x + y − 5 = 0 у вигляді y = kx + b:",["y = 3x − 5","y = −3x + 5","y = 3x + 5","y = −3x − 5"],1,"Переносимо 3x і −5 праворуч: y = −3x + 5."],
+["Точка перетину прямих y = x + 1 і y = −x + 5:",["(2; 3)","(3; 2)","(1; 2)","(−2; 3)"],0,"x + 1 = −x + 5 ⇒ 2x = 4 ⇒ x = 2, y = 3."],
+["При якому m прямі y = (m − 2)x + 3 і y = 5x − 1 паралельні?",["m = 5","m = 3","m = 7","m = −3"],2,"m − 2 = 5 ⇒ m = 7 (а b різні: 3 ≠ −1)."],
+["Рівняння кола з центром у початку координат і радіусом 6:",["x² + y² = 6","x² + y² = 36","x + y = 6","(x − 6)² + (y − 6)² = 0"],1,"x² + y² = R² = 6² = 36."],
+["Рівняння кола з центром (3; −1) і радіусом 2:",["(x + 3)² + (y − 1)² = 4","(x − 3)² + (y + 1)² = 2","(x − 3)² + (y + 1)² = 4","(x − 3)² + (y − 1)² = 4"],2,"(x − 3)² + (y − (−1))² = 2² = 4."],
+["Чи лежить точка (3; 4) на колі x² + y² = 25?",["так","ні, точка всередині кола","ні, точка поза колом","ні, це центр кола"],0,"3² + 4² = 9 + 16 = 25 — рівність виконується."],
+["Якщо k < 0, то кут нахилу прямої до осі Ox:",["гострий","тупий","прямий","дорівнює 0°"],1,"tg α < 0 для тупого кута (90° < α < 180°)."],
+["Кут нахилу прямої y = x + 2 до осі Ox:",["30°","45°","60°","135°"],1,"k = 1 = tg 45°."],
+["Пряма y = 7:",["паралельна осі Oy","паралельна осі Ox","проходить через початок координат","має кутовий коефіцієнт 7"],1,"k = 0, тому пряма горизонтальна — паралельна осі Ox."],
+["Пряма y = kx обов'язково проходить через точку:",["(0; 1)","(1; 0)","(0; 0)","(k; k)"],2,"При x = 0 маємо y = 0 — це початок координат."],
+["Точка перетину прямої y = 2x − 6 з віссю абсцис:",["(0; −6)","(3; 0)","(−3; 0)","(6; 0)"],1,"На осі Ox y = 0: 2x − 6 = 0 ⇒ x = 3."],
+["Діаметр кола (x − 1)² + (y − 1)² = 49:",["7","49","14","98"],2,"R = √49 = 7, діаметр d = 2R = 14."]
+];
+const L="АБВГ",N=Q.length,app=document.getElementById('app');
+let S={name:'',started:false,i:0,a:Array(N).fill(null),done:false};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const score=()=>S.a.reduce((n,v,i)=>n+(v===Q[i][2]),0);
+const answered=()=>S.a.filter(v=>v!==null).length;
+const grade=s=>Math.max(1,Math.round(s/N*12));
+
+function start(){
+  app.innerHTML=`<div class="card"><p class="q">Перед початком</p>
+  <p>30 питань з теорії та легких задач. Після кожної відповіді ти одразу побачиш, чи вона правильна, і коротке пояснення. Змінити відповідь не можна, тож думай уважно.</p>
+  <form id="f"><label for="nm">Прізвище та ім'я</label><input type="text" id="nm" autocomplete="name" value="${esc(S.name)}" required>
+  <div class="nav"><span></span><button class="btn main" type="submit">Почати тест</button></div></form></div>`;
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();S.name=document.getElementById('nm').value.trim();S.started=true;render()};
+}
+
+function quiz(){
+  const i=S.i,[q,o,c,ex]=Q[i],a=S.a[i],k=answered();
+  app.innerHTML=`<div class="bar"><i style="width:${k/N*100}%"></i></div>
+  <div class="meta"><span>Питання ${i+1} з ${N}</span><span>Правильних: ${score()} із ${k}</span></div>
+  <div class="card"><p class="q">${q}</p><div class="opts">${o.map((t,j)=>{
+    const cl=a===null?'':j===c?'ok':j===a?'bad':'';
+    return `<button class="opt ${cl}" data-j="${j}" ${a!==null?'disabled':''}><b>${L[j]}</b><span>${t}</span></button>`}).join('')}</div>
+  ${a===null?'':a===c?`<div class="fb ok"><strong>Правильно!</strong> <span>${ex}</span></div>`:`<div class="fb bad"><strong>Неправильно.</strong> Правильна відповідь: ${L[c]}) ${o[c]}. <span>${ex}</span></div>`}
+  <div class="nav"><button class="btn" id="pv" ${i?'':'disabled'}>← Назад</button>
+  ${k===N?'<button class="btn main" id="fin">Побачити результат</button>':`<button class="btn main" id="nx" ${a===null?'disabled':''}>Далі →</button>`}</div>
+  <div class="dots">${Q.map((_,j)=>`<button data-go="${j}" class="${j===i?'cur ':''}${S.a[j]===null?'':S.a[j]===Q[j][2]?'g':'r'}" aria-label="Питання ${j+1}">${j+1}</button>`).join('')}</div></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.a[i]=+b.dataset.j;render()});
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.i=+b.dataset.go;render()});
+  const pv=document.getElementById('pv'),nx=document.getElementById('nx'),fn=document.getElementById('fin');
+  pv.onclick=()=>{S.i--;render()};
+  if(nx)nx.onclick=()=>{let j=S.i+1;while(j<N&&S.a[j]!==null)j++;if(j>=N)j=S.a.indexOf(null);S.i=j<0?N-1:j;render()};
+  if(fn)fn.onclick=()=>{S.done=true;render()};
+}
+
+function result(){
+  const s=score(),wrong=Q.map((q,i)=>[q,i]).filter(([q,i])=>S.a[i]!==q[2]);
+  app.innerHTML=`<div class="card"><p class="q" style="margin:0">${esc(S.name||'Учень')}, твій результат</p>
+  <div class="big">${s} / ${N}</div>
+  <div class="res"><div><small>Правильних</small><strong style="color:var(--ok)">${s}</strong></div><div><small>Помилок</small><strong style="color:var(--bad)">${N-s}</strong></div><div><small>Оцінка (12-бальна)</small><strong>${grade(s)}</strong></div></div>
+  ${wrong.length?`<p class="q" style="font-size:19px">Над чим попрацювати</p><ol class="mist">${wrong.map(([q,i])=>`<li value="${i+1}">${q[0]}<br><em>Правильно: ${q[1][q[2]]}</em> — ${q[3]}</li>`).join('')}</ol>`:'<p>Усі відповіді правильні — чудова робота!</p>'}
+  <div class="nav"><button class="btn" id="rv">Переглянути відповіді</button><button class="btn main" id="rs">Пройти ще раз</button></div></div>`;
+  document.getElementById('rv').onclick=()=>{S.done=false;S.i=0;render()};
+  document.getElementById('rs').onclick=()=>{S={name:S.name,started:true,i:0,a:Array(N).fill(null),done:false};render()};
+}
+
+let last=-1;
+function render(){S.started?S.done?result():quiz():start();const key=S.done?-2:S.i;if(key!==last){scrollTo({top:0});last=key}}
+window.claude?.hot?.snapshot(()=>S);
+const boot=d=>{if(d&&Array.isArray(d.a)&&d.a.length===N)S=d;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
