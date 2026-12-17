@@ -2,7 +2,10 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#13213d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Тест: рівняння прямої та кола</title>
 <meta name="claude:search" content="Інтерактивний тест з геометрії на 30 питань про рівняння прямої та кола. Учень обирає відповідь, одразу бачить, чи вона правильна, з поясненням, а в кінці отримує бал і оцінку за 12-бальною шкалою. Схоже на онлайн-вікторину або тренажер на тлі зошита в клітинку.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,16 +15,18 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-button,input{font:inherit;color:inherit}
+button,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
 button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{max-width:760px;margin:0 auto;padding:28px 16px 8px;display:flex;gap:16px;align-items:center}
+header{max-width:860px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));display:flex;gap:16px;align-items:center}
 header svg{flex:none;width:72px;height:72px}
-h1{font-size:clamp(26px,5vw,40px);line-height:1.05;margin:0;font-weight:800}
+h1{font-size:clamp(24px,5vw,42px);line-height:1.05;margin:0;font-weight:800}
+@media(max-width:600px){header{padding-top:max(14px,env(safe-area-inset-top));gap:12px}header svg{width:48px;height:48px}header p{font-size:14px}}
 header p{margin:4px 0 0;color:var(--soft);font-size:15px}
 </style>
 <header>
@@ -30,7 +35,7 @@ header p{margin:4px 0 0;color:var(--soft);font-size:15px}
 </header>
 
 <style>
-main{max-width:760px;margin:0 auto;padding:8px 16px 48px}
+main{max-width:860px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
 .bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:12px 0 6px}
 .bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
 .meta{display:flex;justify-content:space-between;color:var(--soft);font-size:15px;flex-wrap:wrap;gap:8px}
@@ -39,7 +44,8 @@ main{max-width:760px;margin:0 auto;padding:8px 16px 48px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:12px;align-items:center;text-align:start;width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:transparent;cursor:pointer;font-size:18px}
 .opt b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:700;font-size:15px}
-.opt:hover:not(:disabled){border-color:var(--blue)}
+@media(hover:hover){.opt:hover:not(:disabled){border-color:var(--blue)}}
+.opt:active:not(:disabled){transform:scale(.98)}
 .opt:disabled{cursor:default}
 .opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);color:#fff}
 .opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad b{background:var(--bad);color:#fff}
@@ -50,8 +56,8 @@ main{max-width:760px;margin:0 auto;padding:8px 16px 48px}
 .btn{min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--ink);background:transparent;font-weight:500;cursor:pointer}
 .btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn:disabled{opacity:.4;cursor:default}
-.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.dots button{width:34px;height:34px;border-radius:8px;border:2px solid var(--line);background:var(--card);font-size:13px;cursor:pointer;padding:0}
+.dots{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;margin-top:18px}
+.dots button{width:100%;height:40px;border-radius:8px;border:2px solid var(--line);background:var(--card);font-size:13px;cursor:pointer;padding:0}
 .dots .cur{border-color:var(--ink)}.dots .g{background:var(--okbg);border-color:var(--ok)}.dots .r{background:var(--badbg);border-color:var(--bad)}
 label{display:block;font-weight:500;margin-bottom:6px}
 input[type=text]{width:100%;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
@@ -62,6 +68,17 @@ input[type=text]{width:100%;font-size:18px;padding:12px 14px;border:2px solid va
 .res strong{font-size:30px}
 .mist{margin:0;padding-left:20px}.mist li{margin-bottom:10px}
 .mist em{font-style:normal;color:var(--ok)}
+.note{color:var(--soft);font-size:15px;margin:8px 0 0;min-height:1em}
+[hidden]{display:none!important}
+@media(max-width:700px){
+.dots{grid-template-columns:repeat(10,minmax(0,1fr))}
+.card{border-radius:12px;padding:18px 16px;box-shadow:0 4px 0 var(--line)}
+.opt{min-height:56px;font-size:17px;padding:12px}
+.nav.fix{position:sticky;bottom:0;margin:16px -16px -18px;padding:12px 16px max(12px,env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--line);border-radius:0 0 12px 12px;z-index:2}
+.nav.fix .btn{flex:1}
+.res strong{font-size:26px}
+}
+@media(min-width:701px) and (max-width:1100px){body{font-size:18px}.opt{min-height:60px;font-size:19px}.q{font-size:24px}.btn{min-height:54px;padding:12px 28px}}
 </style>
 <main id="app"></main>
 
@@ -122,10 +139,10 @@ function quiz(){
     const cl=a===null?'':j===c?'ok':j===a?'bad':'';
     return `<button class="opt ${cl}" data-j="${j}" ${a!==null?'disabled':''}><b>${L[j]}</b><span>${t}</span></button>`}).join('')}</div>
   ${a===null?'':a===c?`<div class="fb ok"><strong>Правильно!</strong> <span>${ex}</span></div>`:`<div class="fb bad"><strong>Неправильно.</strong> Правильна відповідь: ${L[c]}) ${o[c]}. <span>${ex}</span></div>`}
-  <div class="nav"><button class="btn" id="pv" ${i?'':'disabled'}>← Назад</button>
+  <div class="nav fix"><button class="btn" id="pv" ${i?'':'disabled'}>← Назад</button>
   ${k===N?'<button class="btn main" id="fin">Побачити результат</button>':`<button class="btn main" id="nx" ${a===null?'disabled':''}>Далі →</button>`}</div>
   <div class="dots">${Q.map((_,j)=>`<button data-go="${j}" class="${j===i?'cur ':''}${S.a[j]===null?'':S.a[j]===Q[j][2]?'g':'r'}" aria-label="Питання ${j+1}">${j+1}</button>`).join('')}</div></div>`;
-  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.a[i]=+b.dataset.j;render()});
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.a[i]=+b.dataset.j;render();const f=app.querySelector('.fb');if(f&&f.getBoundingClientRect().bottom>innerHeight-90)f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})});
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.i=+b.dataset.go;render()});
   const pv=document.getElementById('pv'),nx=document.getElementById('nx'),fn=document.getElementById('fin');
   pv.onclick=()=>{S.i--;render()};
@@ -139,12 +156,56 @@ function result(){
   <div class="big">${s} / ${N}</div>
   <div class="res"><div><small>Правильних</small><strong style="color:var(--ok)">${s}</strong></div><div><small>Помилок</small><strong style="color:var(--bad)">${N-s}</strong></div><div><small>Оцінка (12-бальна)</small><strong>${grade(s)}</strong></div></div>
   ${wrong.length?`<p class="q" style="font-size:19px">Над чим попрацювати</p><ol class="mist">${wrong.map(([q,i])=>`<li value="${i+1}">${q[0]}<br><em>Правильно: ${q[1][q[2]]}</em> — ${q[3]}</li>`).join('')}</ol>`:'<p>Усі відповіді правильні — чудова робота!</p>'}
-  <div class="nav"><button class="btn" id="rv">Переглянути відповіді</button><button class="btn main" id="rs">Пройти ще раз</button></div></div>`;
+  <div class="nav"><button class="btn main" id="dl">Завантажити результат</button><button class="btn main" id="sh" hidden>Надіслати</button></div>
+  <p id="dm" class="note" role="status"></p>
+  <div class="nav"><button class="btn" id="rv">Переглянути відповіді</button><button class="btn" id="rs">Пройти ще раз</button></div></div>`;
+  document.getElementById('dl').onclick=()=>save(false);
+  const sh=document.getElementById('sh');
+  try{if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}))sh.hidden=false}catch(e){}
+  sh.onclick=()=>save(true);
   document.getElementById('rv').onclick=()=>{S.done=false;S.i=0;render()};
   document.getElementById('rs').onclick=()=>{S={name:S.name,started:true,i:0,a:Array(N).fill(null),done:false};render()};
 }
 
 let last=-1;
+async function pic(){
+  try{await document.fonts?.ready}catch(e){}
+  const s=score(),wr=Q.map((q,i)=>i).filter(i=>S.a[i]!==Q[i][2]),W=1080,P=60,c=document.createElement('canvas'),x=c.getContext('2d'),F='Rubik,system-ui,sans-serif';
+  const wrap=(t,m)=>{const out=[];let l='';for(const p of t.split(' ')){const tt=l?l+' '+p:p;if(x.measureText(tt).width>m&&l){out.push(l);l=p}else l=tt}out.push(l);return out};
+  x.font='400 28px '+F;const L2=[];
+  wr.forEach((i,n)=>{wrap(`${i+1}. ${Q[i][0]}`,W-2*P).forEach(l=>L2.push([l,'#13213d']));
+    wrap('Відповідь учня: '+(S.a[i]===null?'—':Q[i][1][S.a[i]]),W-2*P-30).forEach(l=>L2.push(['   '+l,'#b42318']));
+    wrap('Правильно: '+Q[i][1][Q[i][2]],W-2*P-30).forEach(l=>L2.push(['   '+l,'#157a3c']));
+    if(n<wr.length-1)L2.push(['',0])});
+  const H=560+(wr.length?90+L2.reduce((h,r)=>h+(r[1]?40:16),0):70)+40;c.width=W;c.height=H;
+  x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+  x.strokeStyle='#e6edf7';x.lineWidth=1;for(let g=0;g<W;g+=24){x.beginPath();x.moveTo(g+.5,0);x.lineTo(g+.5,H);x.stroke()}for(let g=0;g<H;g+=24){x.beginPath();x.moveTo(0,g+.5);x.lineTo(W,g+.5);x.stroke()}
+  x.fillStyle='#13213d';x.fillRect(0,0,W,150);
+  x.fillStyle='#fff';x.font='800 44px '+F;x.fillText('Рівняння прямої та кола',P,78);
+  x.font='400 26px '+F;x.fillStyle='#c9d5e8';
+  const d=new Date(),ds=d.toLocaleDateString('uk-UA')+' '+d.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
+  x.fillText('Результат тесту · '+ds,P,120);
+  x.fillStyle='#13213d';x.font='700 38px '+F;x.fillText(S.name||'Учень',P,215);
+  x.font='800 120px '+F;x.fillText(`${s} / ${N}`,P,345);
+  const box=(bx,lab,val,col)=>{x.strokeStyle='#c9d5e8';x.lineWidth=3;x.strokeRect(bx,385,300,120);x.fillStyle='#5a6680';x.font='400 24px '+F;x.fillText(lab,bx+20,422);x.fillStyle=col;x.font='800 52px '+F;x.fillText(val,bx+20,485)};
+  box(P,'Правильних',String(s),'#157a3c');box(P+330,'Помилок',String(N-s),'#b42318');box(P+660,'Оцінка (12-бальна)',String(grade(s)),'#13213d');
+  let y=575;
+  if(wr.length){x.fillStyle='#13213d';x.font='700 32px '+F;x.fillText('Помилки',P,y);y+=50;x.font='400 28px '+F;
+    for(const[l,col] of L2){if(col){x.fillStyle=col;x.fillText(l,P,y);y+=40}else y+=16}}
+  else{x.fillStyle='#157a3c';x.font='700 32px '+F;x.fillText('Усі відповіді правильні!',P,y)}
+  const nm=('Результат '+(S.name||'учня')+' '+d.toLocaleDateString('uk-UA')).replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim()+'.png';
+  const b=await new Promise(r=>c.toBlob(r,'image/png'));
+  return [b,nm];
+}
+async function save(share){
+  const m=document.getElementById('dm');
+  try{
+    const[b,nm]=await pic();
+    if(share){await navigator.share({files:[new File([b],nm,{type:'image/png'})],title:'Результат тесту'});return}
+    const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+    m.textContent='Картинку збережено: '+nm;
+  }catch(e){if(e&&e.name==='AbortError')return;m.textContent='Не вдалося зберегти тут. Відкрийте тест на сайті або зробіть знімок екрана.'}
+}
 function render(){S.started?S.done?result():quiz():start();const key=S.done?-2:S.i;if(key!==last){scrollTo({top:0});last=key}}
 window.claude?.hot?.snapshot(()=>S);
 const boot=d=>{if(d&&Array.isArray(d.a)&&d.a.length===N)S=d;render()};
